@@ -149,17 +149,28 @@ section[id] {
 .section h2,
 .cta-band h2,
 .page-hero h1,
-.not-found h1 {
-  font-family: var(--font-serif);
+.not-found h1,
+.success h2 {
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  text-transform: none;
+  text-wrap: balance;
 }
 
 .section h2,
-.cta-band h2 {
-  font-size: clamp(2.1rem, 4vw, 3.35rem);
+.cta-band h2,
+.success h2 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.08;
   margin: 0.7rem 0 1rem;
+}
+
+.page-hero h1,
+.not-found h1,
+.hero h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.2rem);
+  line-height: 1.04;
 }
 
 .lede {
@@ -494,14 +505,13 @@ section[id] {
   text-underline-offset: 0.18em;
 }
 
-.hero-tagline {
+.editorial {
   font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.4vw, 2rem);
-  font-weight: 500;
+  font-weight: 400;
+  font-size: clamp(1.5625rem, 2vw, 1.875rem);
   line-height: 1.2;
-  margin-bottom: 1rem;
-  max-width: 16em;
-  text-wrap: balance;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .hero .lede {
@@ -641,9 +651,11 @@ section[id] {
 .step-grid h3,
 .kit-card h3 {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 650;
+  font-size: clamp(1.25rem, 1.6vw, 1.6875rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
+  text-transform: none;
+  line-height: 1.15;
   margin: 0.45rem 0 0.4rem;
 }
 
@@ -794,9 +806,11 @@ section[id] {
 
 .block-title {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 650;
+  font-size: clamp(1.25rem, 1.8vw, 1.6875rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
+  text-transform: none;
+  line-height: 1.15;
   margin: 2.4rem 0 0.15rem;
 }
 
@@ -909,10 +923,6 @@ section[id] {
 
 .gallery-block {
   margin-top: 3.25rem;
-}
-
-.gallery-block h2 {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
 }
 
 .gallery-block .gallery-grid {
@@ -1136,11 +1146,6 @@ section[id] {
 }
 
 .page-hero h1 {
-  font-family: var(--font-display);
-  font-weight: 560;
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
-  letter-spacing: -0.03em;
-  line-height: 0.98;
   margin: 0.7rem 0 0.9rem;
 }
 
@@ -1212,9 +1217,12 @@ section[id] {
 }
 
 .form-section legend {
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.6875rem);
   font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  line-height: 1.15;
   padding: 0;
   margin-bottom: 0.35rem;
 }
@@ -1351,9 +1359,11 @@ section[id] {
 .callout-rose h2,
 .guidelines-card h2 {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: clamp(1.25rem, 1.4vw, 1.5rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
+  text-transform: none;
+  line-height: 1.2;
   margin-bottom: 0.5rem;
 }
 
@@ -1441,10 +1451,6 @@ section[id] {
 }
 
 .success h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
   margin: 0.55rem 0 0.8rem;
 }
 
