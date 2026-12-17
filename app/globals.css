@@ -6,8 +6,10 @@
 
 :root {
   --color-ink: #0f0321;
+  --color-heading: #0b0b0f;
   --color-yellow: #f6d900;
   --color-light: #f5f3ef;
+  --color-white: #ffffff;
   --color-footer: #202020;
   --color-card: #fafaf7;
   --color-muted: #5c5854;
@@ -19,7 +21,7 @@
   --font-mono: var(--font-overpass-mono), "Overpass Mono", ui-monospace, monospace;
   --font-brand-body: var(--font-instrument), "Instrument Sans", sans-serif;
   --header-offset: 6.5rem;
-  --radius: 0.625rem;
+  --radius: 1rem;
   color-scheme: light;
 }
 
@@ -116,34 +118,24 @@ section[id] {
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
+  line-height: 1.45;
   text-transform: uppercase;
   color: var(--color-yellow);
 }
 
 .section-light .kicker,
+.section-white .kicker,
 .section-yellow .kicker,
 .form-card .kicker {
-  color: var(--color-ink);
-}
-
-.section-light .kicker::before,
-.section-yellow .kicker::before,
-.form-card .kicker::before {
-  content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  background: var(--color-yellow);
-  border: 1px solid var(--color-ink);
-  flex: none;
+  color: var(--color-heading);
 }
 
 .section {
-  padding: 4.5rem 0;
+  padding: 3.5rem 0;
 }
 
 .section h2,
@@ -161,9 +153,18 @@ section[id] {
 .section h2,
 .cta-band h2,
 .success h2 {
-  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-size: clamp(2.0625rem, 2.8vw, 2.5rem);
   line-height: 1.08;
   margin: 0.7rem 0 1rem;
+}
+
+.section h2,
+.success h2 {
+  color: var(--color-heading);
+}
+
+.cta-band h2 {
+  color: #fff;
 }
 
 .page-hero h1,
@@ -186,7 +187,17 @@ section[id] {
 
 .section-light {
   background: var(--color-light);
-  color: var(--color-ink);
+  color: var(--color-heading);
+}
+
+.section-white {
+  background: var(--color-white);
+  color: var(--color-heading);
+}
+
+.section-light .lede,
+.section-white .lede {
+  color: #4a4944;
 }
 
 .section-yellow {
@@ -473,9 +484,9 @@ section[id] {
 
 .hero-date {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2vw, 1.875rem);
-  font-weight: 500;
-  line-height: 1.15;
+  font-size: clamp(1.75rem, 2.1vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
@@ -629,19 +640,26 @@ section[id] {
 .kit-card,
 .speaker-list {
   background: #fff;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  padding: 1.2rem 1.2rem 1.3rem;
+  border: 1px solid rgba(11, 11, 15, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.ruled {
+  border-top: 1.5px solid var(--color-heading);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
 }
 
 .reason-grid span,
 .pass-grid span,
 .step-grid span {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #8a6d1f;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b6962;
 }
 
 .reason-grid h3,
@@ -651,12 +669,13 @@ section[id] {
 .step-grid h3,
 .kit-card h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.6vw, 1.6875rem);
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-transform: none;
-  line-height: 1.15;
-  margin: 0.45rem 0 0.4rem;
+  line-height: 1.2;
+  color: var(--color-heading);
+  margin: 0.55rem 0 0.45rem;
 }
 
 .reason-grid p,
@@ -806,12 +825,15 @@ section[id] {
 
 .block-title {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.8vw, 1.6875rem);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  text-transform: none;
-  line-height: 1.15;
-  margin: 2.4rem 0 0.15rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.45;
+  color: var(--color-heading);
+  margin: 2.75rem 0 0;
+  padding-top: 1rem;
+  border-top: 1.5px solid var(--color-heading);
 }
 
 .benefit-list {
@@ -852,6 +874,12 @@ section[id] {
   margin-top: 1.5rem;
 }
 
+.pass-grid.ruled,
+.eligibility.ruled,
+.outlet-names.ruled {
+  margin-top: 2.5rem;
+}
+
 .rule-list {
   list-style: none;
   padding: 0;
@@ -860,15 +888,20 @@ section[id] {
 }
 
 .rule-list li {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius);
-  padding: 1rem 1.1rem;
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(11, 11, 15, 0.1);
+  border-radius: 1rem;
+  padding: 1.25rem 1.35rem;
+  background: #fff;
+  color: var(--color-heading);
 }
 
 .rule-list strong {
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .section-actions {
@@ -934,11 +967,6 @@ section[id] {
   text-underline-offset: 0.15em;
 }
 
-#faq,
-#contact {
-  border-top: 1px solid var(--color-line);
-}
-
 .lightbox {
   width: min(68rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
@@ -991,8 +1019,8 @@ section[id] {
 }
 
 .faq-list {
-  margin-top: 1.5rem;
-  border-top: 1px solid var(--color-line);
+  margin-top: 2rem;
+  border-top: 1.5px solid var(--color-heading);
 }
 
 .faq-list details {
@@ -1091,10 +1119,10 @@ section[id] {
 }
 
 .footer-grid h2 {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #a8a49f;
   margin-bottom: 0.7rem;
@@ -1169,7 +1197,7 @@ section[id] {
   width: min(48rem, calc(100% - 3rem));
   margin: -2.2rem auto 0;
   background: #fff;
-  border: 1px solid var(--color-line);
+  border: 1px solid rgba(11, 11, 15, 0.1);
   border-radius: 1rem;
   padding: 1.5rem 1.25rem 1.75rem;
   position: relative;
@@ -1212,19 +1240,21 @@ section[id] {
 
 .form-section {
   border: 0;
-  padding: 0;
+  border-top: 1.5px solid var(--color-heading);
+  padding: 1.15rem 0 0;
   margin: 0 0 1.8rem;
 }
 
 .form-section legend {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.8vw, 1.6875rem);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  text-transform: none;
-  line-height: 1.15;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.45;
+  color: var(--color-heading);
   padding: 0;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.55rem;
 }
 
 .help {
@@ -1242,9 +1272,9 @@ section[id] {
   grid-template-columns: auto 1fr;
   gap: 0.75rem;
   align-items: start;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  padding: 1rem;
+  border: 1px solid rgba(11, 11, 15, 0.1);
+  border-radius: 1rem;
+  padding: 1.15rem 1.2rem;
   cursor: pointer;
   background: #fff;
 }
@@ -1341,7 +1371,7 @@ section[id] {
 
 .callout-rose,
 .guidelines-card {
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   padding: 1.15rem 1.2rem 1.2rem;
   margin-bottom: 1rem;
 }
@@ -1359,11 +1389,12 @@ section[id] {
 .callout-rose h2,
 .guidelines-card h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.4vw, 1.5rem);
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-transform: none;
   line-height: 1.2;
+  color: var(--color-heading);
   margin-bottom: 0.5rem;
 }
 
@@ -1589,7 +1620,7 @@ section[id] {
   }
 
   .section {
-    padding: 6rem 0;
+    padding: 5rem 0;
   }
 }
 

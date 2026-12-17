@@ -61,7 +61,7 @@ export default function HomePage() {
             <h2>What accredited media receive</h2>
             <p className="lede">Everything you need to report, film, and record on site at the Javits Center.</p>
           </div>
-          <div className="pass-grid">
+          <div className="pass-grid ruled">
             {passes.map((pass) => (
               <article key={pass.number}>
                 <span>{pass.number}</span>
@@ -82,11 +82,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-yellow" id="outlets" aria-labelledby="outlets-title">
+      <section className="section section-white" id="outlets" aria-labelledby="outlets-title">
         <div className="container">
           <p className="kicker">Past coverage</p>
           <h2 id="outlets-title">Outlets that covered ETHConf</h2>
-          <ul className="outlet-names">
+          <ul className="outlet-names ruled">
             {outlets.map((name) => (
               <li key={name}>{name}</li>
             ))}
@@ -94,7 +94,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-ink" id="credentials">
+      <section className="section section-light" id="credentials">
         <div className="container">
           <div className="section-head">
             <p className="kicker">Media accreditation</p>
@@ -104,7 +104,7 @@ export default function HomePage() {
               once approved can share ticket codes with colleagues covering the event.
             </p>
           </div>
-          <div className="eligibility">
+          <div className="eligibility ruled">
             <article>
               <h3>Traditional Media</h3>
               <p>
@@ -147,7 +147,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-light" id="media-kit">
+      <section className="section section-white" id="media-kit">
         <div className="container">
           <p className="kicker">Press resources</p>
           <h2>Media kit and photos</h2>
@@ -174,7 +174,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-light" id="contact">
+      <section className="section section-white" id="contact">
         <div className="container">
           <p className="kicker">Press contact</p>
           <h2>Press contact</h2>
