@@ -55,6 +55,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
+select:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--color-yellow);
   outline-offset: 3px;
@@ -201,7 +202,9 @@ section[id] {
   font-weight: 700;
   height: 3.5rem;
   padding: 0 1.75rem;
-  font-size: 1.0625rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .btn-primary:hover {
@@ -217,6 +220,23 @@ section[id] {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.btn-outline {
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  border-color: var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: #fff;
 }
 
 .btn-ghost {
@@ -338,7 +358,7 @@ section[id] {
   color: #fff;
   display: flex;
   align-items: flex-end;
-  padding: 8.5rem 0 4.5rem;
+  padding: 8.5rem 0 max(4.75rem, 10vh);
   overflow: hidden;
 }
 
@@ -374,11 +394,49 @@ section[id] {
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(3.1rem, 8vw, 6.4rem);
-  line-height: 0.88;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.6rem, 6vw, 3.7rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-  margin: 0.85rem 0 1rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.hero-when {
+  margin: 0.4rem 0 0.2rem;
+}
+
+.hero-date {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-place {
+  margin-top: 0.45rem;
+  font-size: 80%;
+  font-weight: 500;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.hero-contact {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-contact a {
+  color: #fff;
+  text-underline-offset: 0.18em;
 }
 
 .hero-tagline {
@@ -387,11 +445,14 @@ section[id] {
   font-weight: 500;
   line-height: 1.2;
   margin-bottom: 1rem;
+  max-width: 16em;
+  text-wrap: balance;
 }
 
 .hero .lede {
   color: rgba(255, 255, 255, 0.82);
   margin-bottom: 1.35rem;
+  text-wrap: pretty;
 }
 
 .fact-row {
@@ -665,6 +726,47 @@ section[id] {
   color: rgba(255, 255, 255, 0.76);
 }
 
+.section-ink .step-grid span,
+.section-ink .block-title {
+  color: #fff;
+}
+
+.block-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 2.4rem 0 0.15rem;
+}
+
+.benefit-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.benefit-list li {
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.benefit-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--color-yellow);
+}
+
+.benefit-list a {
+  color: var(--color-yellow);
+  text-underline-offset: 0.15em;
+}
+
 .section-ink .step-grid span {
   color: var(--color-yellow);
 }
@@ -845,6 +947,11 @@ section[id] {
   padding: 0 0 1.15rem;
   max-width: 46rem;
   color: var(--color-muted);
+}
+
+.faq-list a {
+  color: var(--color-ink);
+  text-underline-offset: 0.15em;
 }
 
 .placeholder-pill {
@@ -1103,7 +1210,8 @@ section[id] {
 }
 
 .field input,
-.field textarea {
+.field textarea,
+.field select {
   width: 100%;
   font: inherit;
   color: var(--color-ink);
@@ -1119,14 +1227,88 @@ section[id] {
 }
 
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
   border-color: var(--color-ink);
+}
+
+.field .help {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
 }
 
 .field.has-error input,
 .field.has-error textarea,
+.field.has-error select,
 .choice-set.has-error .choice {
   border-color: var(--color-danger);
+}
+
+.check-label {
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+}
+
+.check-grid {
+  display: grid;
+  gap: 0.45rem 1rem;
+}
+
+.check-grid .check {
+  margin-top: 0;
+}
+
+.callout-rose,
+.guidelines-card {
+  border-radius: 0.75rem;
+  padding: 1.15rem 1.2rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.callout-rose {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+}
+
+.guidelines-card {
+  background: var(--color-light);
+  border: 1px solid var(--color-line);
+}
+
+.callout-rose h2,
+.guidelines-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.callout-rose p,
+.guidelines-card p,
+.guidelines-card li {
+  color: var(--color-ink);
+}
+
+.guidelines-card ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.15rem;
+}
+
+.guidelines-card li + li,
+.guidelines-card p + p {
+  margin-top: 0.55rem;
+}
+
+.guidelines-card a,
+.success a {
+  text-underline-offset: 0.15em;
+}
+
+.preview-note {
+  margin-top: 1.35rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
 }
 
 .field-error {
@@ -1206,6 +1388,10 @@ section[id] {
 }
 
 @media (min-width: 720px) {
+  .check-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .logo img {
     height: 64px;
   }
@@ -1260,14 +1446,41 @@ section[id] {
 }
 
 @media (min-width: 960px) {
-  .hero-grid,
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+    grid-template-areas:
+      "copy when"
+      "cta when";
+    align-items: end;
+    column-gap: 3rem;
+    row-gap: 1.75rem;
+  }
+
+  .hero-copy {
+    grid-area: copy;
+  }
+
+  .hero-when {
+    grid-area: when;
+    align-self: end;
+    margin: 0;
+  }
+
+  .hero-cta {
+    grid-area: cta;
+  }
+
   .split {
     grid-template-columns: 1.15fr 0.85fr;
     gap: 3rem;
   }
 
+  .reason-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .step-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .section {
@@ -1338,14 +1551,22 @@ section[id] {
   }
 
   .hero-actions,
-  .section-actions {
-    flex-direction: column;
+  .section-actions,
+  .hero-cta {
+    align-items: stretch;
   }
 
   .hero-actions .btn,
   .section-actions .btn,
-  .kit-card .btn {
+  .hero-cta .btn,
+  .kit-card .btn,
+  .cta-band .btn {
     width: 100%;
+    height: auto;
+    min-height: 3.5rem;
+    padding-block: 0.9rem;
+    text-align: center;
+    white-space: normal;
   }
 
   .header-cta {

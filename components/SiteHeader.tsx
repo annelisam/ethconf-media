@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { APPLY_PATH } from "@/lib/content";
 
 const links = [
   { href: "/#why", label: "Why cover" },
-  { href: "/#coverage", label: "Coverage" },
-  { href: "/#credentials", label: "Credentials" },
-  { href: "/#gallery", label: "Gallery" },
+  { href: "/#credentials", label: "Accreditation" },
+  { href: "/#media-kit", label: "Media kit" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/#media-kit", label: "Press kit" },
 ];
 
 export function SiteHeader() {
@@ -59,8 +58,9 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        {/* Mockup links to /apply. Production links to https://ethconf.com/apply/media. */}
         <Link
-          href="/apply"
+          href={APPLY_PATH}
           className="btn btn-primary btn-nav header-cta"
           aria-current={pathname === "/apply" ? "page" : undefined}
         >

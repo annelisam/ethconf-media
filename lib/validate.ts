@@ -2,9 +2,9 @@ export type MediaType = "" | "traditional" | "new";
 
 export type ApplicationInput = {
   mediaType: MediaType;
-  primaryApplicant: boolean;
   outletName: string;
   website: string;
+  outletType: string;
   email: string;
   firstName: string;
   lastName: string;
@@ -12,11 +12,15 @@ export type ApplicationInput = {
   city: string;
   xHandle: string;
   linkedin: string;
+  primaryApplicant: boolean;
   coverageLinks: string;
+  coverageFormats: string[];
   plan: string;
+  mainPlatform: string;
   reach: string;
   previous: string;
   equipment: string;
+  editorial: boolean;
   consent: boolean;
 };
 
@@ -24,9 +28,9 @@ export type FieldErrors = Partial<Record<keyof ApplicationInput, string>>;
 
 export const emptyApplication: ApplicationInput = {
   mediaType: "",
-  primaryApplicant: false,
   outletName: "",
   website: "",
+  outletType: "",
   email: "",
   firstName: "",
   lastName: "",
@@ -34,11 +38,15 @@ export const emptyApplication: ApplicationInput = {
   city: "",
   xHandle: "",
   linkedin: "",
+  primaryApplicant: false,
   coverageLinks: "",
+  coverageFormats: [],
   plan: "",
+  mainPlatform: "",
   reach: "",
   previous: "",
   equipment: "",
+  editorial: false,
   consent: false,
 };
 
@@ -62,6 +70,10 @@ export function coverageLinkLines(value: string): string[] {
     .filter(Boolean);
 }
 
+function requiredText(value: string, message: string, errors: FieldErrors, key: keyof ApplicationInput) {
+  if (!value.trim()) errors[key] = message;
+}
+
 export function validateApplication(input: ApplicationInput): FieldErrors {
   const errors: FieldErrors = {};
 
@@ -69,40 +81,68 @@ export function validateApplication(input: ApplicationInput): FieldErrors {
     errors.mediaType = "Select Traditional Media or New Media.";
   }
 
+  requiredText(input.outletName, "Enter your outlet name.", errors, "outletName");
+
+  if (!input.website.trim()) {
+    errors.website = "Enter your outlet's website.";
+  } else if (!isHttpUrl(input.website.trim())) {
+    errors.website = "Enter a full website URL starting with https://.";
+  }
+
+  if (!input.outletType) {
+    errors.outletType = "Select an outlet type.";
+  }
+
+  if (!input.email.trim()) {
+    errors.email = "Enter your email address.";
+  } else if (!isEmail(input.email.trim())) {
+    errors.email = "Enter a valid email address.";
+  }
+
+  requiredText(input.firstName, "Enter your first name.", errors, "firstName");
+  requiredText(input.lastName, "Enter your last name.", errors, "lastName");
+  requiredText(input.title, "Enter your title or role.", errors, "title");
+  requiredText(input.city, "Enter your current city.", errors, "city");
+
+  if (!input.linkedin.trim()) {
+    errors.linkedin = "Enter your LinkedIn URL.";
+  } else if (!isHttpUrl(input.linkedin.trim())) {
+    errors.linkedin = "Enter a full LinkedIn URL starting with https://.";
+  }
+
   if (!input.primaryApplicant) {
-    errors.primaryApplicant = "Confirm that you are the primary applicant.";
-  }
-
-  if (input.website.trim() && !isHttpUrl(input.website.trim())) {
-    errors.website = "Enter a full website URL, or leave this blank.";
-  }
-
-  if (input.email.trim() && !isEmail(input.email.trim())) {
-    errors.email = "Enter a valid email address, or leave this blank.";
-  }
-
-  if (input.linkedin.trim() && !isHttpUrl(input.linkedin.trim())) {
-    errors.linkedin = "Enter a full LinkedIn URL, or leave this blank.";
+    errors.primaryApplicant = "Confirm that you are the primary journalist or creator for your outlet.";
   }
 
   const links = coverageLinkLines(input.coverageLinks);
   if (links.length === 0) {
-    errors.coverageLinks =
-      "Recent coverage links are required. Add 3 to 5 URLs, one per line.";
+    errors.coverageLinks = "Recent coverage links are required. Add 3 to 5 URLs, one per line.";
   } else if (links.some((link) => !isHttpUrl(link))) {
-    errors.coverageLinks =
-      "Each link should be a full URL starting with https://, one per line.";
+    errors.coverageLinks = "Each link should be a full URL starting with https://, one per line.";
   } else if (links.length < 3 || links.length > 5) {
     errors.coverageLinks = "Add 3 to 5 coverage links, one URL per line.";
   }
 
+  if (input.coverageFormats.length === 0) {
+    errors.coverageFormats = "Select at least one coverage format.";
+  }
+
   if (!input.plan.trim()) {
-    errors.plan = "Describe what you plan to cover at the event.";
+    errors.plan = "Describe what you plan to cover at ETHConf.";
+  }
+
+  if (!input.mainPlatform) {
+    errors.mainPlatform = "Select your main platform.";
+  }
+
+  requiredText(input.reach, "Enter your audience reach.", errors, "reach");
+
+  if (!input.editorial) {
+    errors.editorial = "Confirm that you are applying to cover ETHConf with editorial content.";
   }
 
   if (!input.consent) {
-    errors.consent =
-      "Confirm that you agree to the code of conduct, Terms of Service, and Privacy Policy.";
+    errors.consent = "Confirm that you agree to the code of conduct, Terms of Service, and Privacy Policy.";
   }
 
   return errors;
@@ -112,7 +152,7 @@ export const FIELD_ORDER: (keyof ApplicationInput)[] = [
   "mediaType",
   "outletName",
   "website",
-  "primaryApplicant",
+  "outletType",
   "email",
   "firstName",
   "lastName",
@@ -120,10 +160,14 @@ export const FIELD_ORDER: (keyof ApplicationInput)[] = [
   "city",
   "xHandle",
   "linkedin",
+  "primaryApplicant",
   "coverageLinks",
+  "coverageFormats",
   "plan",
+  "mainPlatform",
   "reach",
   "previous",
   "equipment",
+  "editorial",
   "consent",
 ];

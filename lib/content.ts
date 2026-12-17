@@ -1,5 +1,10 @@
 export const PRESS_EMAIL = "media@ethglobal.com";
+/** Production application URL. Mockup Apply buttons use APPLY_PATH so reviewers can open the form. */
 export const LIVE_APPLICATION = "https://ethconf.com/apply/media";
+/** Mockup Apply buttons link here. Production links to https://ethconf.com/apply/media. */
+export const APPLY_PATH = "/apply";
+export const MEDIA_KIT_URL =
+  "https://app.notion.com/p/ethglobal/ETHConf-Media-Kit-433d62f1a412816db8dbfd86808ebfa8?source=copy_link";
 export const EVENT_DATE = "June 14–15, 2027";
 export const EVENT_CITY = "Javits Center, New York City";
 export const TAGLINE = "World's largest institutional Ethereum event";
@@ -30,23 +35,24 @@ export const reasons = [
   {
     number: "01",
     title: "The room",
-    body: "2,500+ attendees, 800+ companies, and 60+ countries. 53% of attendees are C-suite.",
+    body: "Executives from banks, asset managers, payment companies and policy bodies, alongside Ethereum founders and builders.",
   },
   {
     number: "02",
     title: "The program",
-    body: "150+ speakers, with 90% of speakers at the C-suite, and 130+ sessions.",
+    body: "Mainstage discussions and focused sessions across 130+ sessions, with 150+ speakers. 90% of speakers are C-suite.",
   },
   {
     number: "03",
-    title: "The setting",
-    body: "June 14–15, 2027, at the Javits Center, 429 11th Avenue, New York, NY 10001.",
+    title: "The stories",
+    body: "Stablecoins and payments, tokenization, DeFi and onchain markets, the Ethereum roadmap, and digital asset policy.",
   },
-  {
-    number: "04",
-    title: "The credential",
-    body: "Accreditation is reserved for journalists and creators actively covering the Ethereum ecosystem. It is granted to outlets for editorial coverage.",
-  },
+] as const;
+
+export const receives = [
+  "Media pass with full conference access",
+  "Access to the media area for interviews and filming",
+  "Press updates and the ETHConf media kit",
 ] as const;
 
 export const themeGroups = [
@@ -79,19 +85,19 @@ export const pastSpeakers = [
 
 export const rules = [
   {
-    title: "Active coverage",
+    title: "Active coverage.",
     body: "Accreditation is reserved for journalists and creators actively covering the Ethereum ecosystem.",
   },
   {
-    title: "One pass per person",
+    title: "One pass per person.",
     body: "Passes are non-transferable and tied to the applicant.",
   },
   {
-    title: "No paid promotion",
+    title: "Editorial coverage.",
     body: "Accreditation is for editorial coverage, not sponsored or paid content.",
   },
   {
-    title: "Embargoes",
+    title: "Embargoes.",
     body: "Any embargoed announcements shared on-site must be respected until the stated release time.",
   },
 ] as const;
@@ -99,24 +105,53 @@ export const rules = [
 export const steps = [
   {
     number: "01",
-    title: "Submit the application",
-    body: "The primary journalist or creator from the outlet submits the application. One pass per person.",
+    title: "Apply",
+    body: "The primary journalist or creator submits one application for the outlet, with links to recent coverage.",
   },
   {
     number: "02",
-    title: "Wait for review",
-    body: "Review typically takes 2-4 weeks.",
+    title: "Review",
+    body: "Review typically takes 2 to 4 weeks.",
   },
   {
     number: "03",
-    title: "Receive a decision",
-    body: "You will be notified by email with a decision.",
+    title: "Decision",
+    body: "You'll hear from us by email. Once accredited, you can share ticket codes with colleagues covering the event.",
   },
-  {
-    number: "04",
-    title: "Brief your colleagues",
-    body: "Once accredited, you can share ticket codes with colleagues covering the event.",
-  },
+] as const;
+
+export const outletTypes = [
+  "Newspaper or magazine",
+  "Wire service",
+  "TV or radio",
+  "Online news site",
+  "Newsletter",
+  "Podcast",
+  "YouTube or video channel",
+  "Social media creator",
+  "Other",
+] as const;
+
+export const coverageFormats = [
+  "Written articles",
+  "Newsletter",
+  "Podcast or audio",
+  "Video",
+  "Social posts",
+  "Photography",
+  "Livestream",
+] as const;
+
+export const mainPlatforms = [
+  "Website",
+  "Newsletter",
+  "Podcast",
+  "YouTube",
+  "X",
+  "LinkedIn",
+  "Instagram",
+  "TikTok",
+  "Other",
 ] as const;
 
 export type Photo = {
@@ -242,79 +277,44 @@ export const gallery: Photo[] = [
 export type FaqItem = {
   question: string;
   answer: string;
-  placeholder?: boolean;
 };
 
 export const faqs: FaqItem[] = [
   {
     question: "When and where is ETHConf?",
-    answer:
-      "June 14–15, 2027, at the Javits Center, 429 11th Avenue, New York, NY 10001. ETHConf is a two-day conference in New York City.",
+    answer: "June 14–15, 2027, at the Javits Center, 429 11th Avenue, New York, NY 10001.",
   },
   {
-    question: "What are the hours?",
+    question: "Who can apply for media accreditation?",
     answer:
-      "Doors open at 8:30 AM. Programming runs until 6:00 PM daily. Networking events continue into the evening.",
+      "Journalists and creators actively covering the Ethereum ecosystem, including staff and freelance reporters, editors, podcasters, newsletter writers and video hosts.",
   },
   {
-    question: "Who produces ETHConf?",
+    question: "What should I include in my application?",
     answer:
-      "ETHConf is a two-day Ethereum conference produced by ETHGlobal. It is the world's largest institutional Ethereum event.",
+      "Links to 3 to 5 pieces you've published in the last 12 months, your outlet's website, your LinkedIn, and a short note on what you plan to cover.",
   },
   {
-    question: "Who can apply for a press credential?",
-    answer:
-      "Accreditation is reserved for journalists and creators actively covering the Ethereum ecosystem. Traditional Media covers staff and freelance journalists at an established outlet (newspaper, magazine, wire, TV, radio). New Media covers independent creators, podcasters, video hosts, and newsletter writers covering the Ethereum ecosystem.",
+    question: "How long does review take?",
+    answer: "Review typically takes 2 to 4 weeks. You'll be notified by email with a decision.",
   },
   {
-    question: "How does accreditation work?",
+    question: "Can my colleagues cover the event too?",
     answer:
-      "Media accreditation is granted to outlets. The primary journalist or creator from the outlet should submit the application. Review typically takes 2-4 weeks. You will be notified by email with a decision. Once accredited, you can share ticket codes with colleagues covering the event.",
+      "Accreditation is granted to outlets. The primary journalist or creator applies, and once accredited can share ticket codes with colleagues covering the event.",
   },
   {
     question: "Are passes transferable?",
+    answer: "Passes are non-transferable and tied to the applicant.",
+  },
+  {
+    question: "Where can I find logos, photos and the press release?",
+    answer: "In the ETHConf Media Kit.",
+  },
+  {
+    question: "Who do I contact with questions?",
     answer:
-      "No. Passes are non-transferable and tied to the applicant. One pass per person.",
-  },
-  {
-    question: "Can accredited media publish sponsored content?",
-    answer:
-      "No. Accreditation is for editorial coverage, not sponsored or paid content.",
-  },
-  {
-    question: "How are embargoes handled?",
-    answer:
-      "Any embargoed announcements shared on-site must be respected until the stated release time.",
-  },
-  {
-    question: "Has the 2027 speaker lineup been announced?",
-    answer:
-      "The 2027 speaker lineup is to be announced. ETHConf lists 150+ speakers. Past speakers are published on ethconf.com/speakers.",
-  },
-  {
-    question: "Is the schedule published?",
-    answer: "The schedule is coming soon.",
-  },
-  {
-    question: "What does a credential include on site?",
-    answer:
-      "Placeholder. On-site facilities and access details have not been published on this page.",
-    placeholder: true,
-  },
-  {
-    question: "Is there a fee for media credentials?",
-    answer: "Placeholder. A fee policy has not been published on this page.",
-    placeholder: true,
-  },
-  {
-    question: "Where is the press kit?",
-    answer: "Placeholder: press kit coming soon. A one-page press kit is not available on this page yet.",
-    placeholder: true,
-  },
-  {
-    question: "Who do I contact?",
-    answer:
-      "Write to media@ethglobal.com. The live application is at ethconf.com/apply/media.",
+      "Email media@ethglobal.com for accreditation questions, interview requests and asset requests.",
   },
 ];
 

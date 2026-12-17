@@ -1,4 +1,4 @@
-import { PRESS_EMAIL, socials } from "@/lib/content";
+import { APPLY_PATH, MEDIA_KIT_URL, PRESS_EMAIL, socials } from "@/lib/content";
 
 export function SiteFooter() {
   return (
@@ -8,9 +8,12 @@ export function SiteFooter() {
         <div className="footer-grid">
           <div>
             <h2>Press</h2>
-            <a href="mailto:media@ethglobal.com">{PRESS_EMAIL}</a>
-            <a href="/apply">Apply for credentials</a>
-            <a href="/#media-kit">Press kit</a>
+            <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a>
+            {/* Mockup links to /apply. Production links to https://ethconf.com/apply/media. */}
+            <a href={APPLY_PATH}>Apply for media accreditation</a>
+            <a href={MEDIA_KIT_URL} target="_blank" rel="noopener noreferrer">
+              Media kit
+            </a>
             <a href="/#faq">FAQ</a>
           </div>
           <div>
