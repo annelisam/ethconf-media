@@ -90,7 +90,7 @@ export const rules = [
   },
   {
     title: "One pass per person.",
-    body: "A media pass is tied to the applicant.",
+    body: "A media pass is tied to the applicant and non-transferable. Additional passes for colleagues from the same outlet are subject to approval.",
   },
   {
     title: "Editorial coverage.",
@@ -305,7 +305,7 @@ export const faqs: FaqItem[] = [
   },
   {
     question: "Is a media pass transferable?",
-    answer: "A media pass is tied to the applicant.",
+    answer: "A media pass is tied to the applicant and non-transferable. Additional passes for colleagues from the same outlet are subject to approval.",
   },
   {
     question: "Where can I find logos, photos and the press release?",
