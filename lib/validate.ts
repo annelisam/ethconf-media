@@ -148,6 +148,29 @@ export function validateApplication(input: ApplicationInput): FieldErrors {
   return errors;
 }
 
+export const STEP_FIELDS: (keyof ApplicationInput)[][] = [
+  ["mediaType", "outletName", "website", "outletType"],
+  ["firstName", "lastName", "email", "title", "city", "linkedin", "primaryApplicant"],
+  ["coverageLinks", "coverageFormats", "mainPlatform", "reach", "plan", "editorial", "consent"],
+];
+
+export function validateStep(step: number, input: ApplicationInput): FieldErrors {
+  const all = validateApplication(input);
+  const errors: FieldErrors = {};
+  for (const key of STEP_FIELDS[step] ?? []) {
+    if (all[key]) errors[key] = all[key];
+  }
+  return errors;
+}
+
+export function firstInvalidStep(input: ApplicationInput): number | null {
+  const all = validateApplication(input);
+  for (let step = 0; step < STEP_FIELDS.length; step += 1) {
+    if (STEP_FIELDS[step].some((key) => all[key])) return step;
+  }
+  return null;
+}
+
 export const FIELD_ORDER: (keyof ApplicationInput)[] = [
   "mediaType",
   "outletName",
