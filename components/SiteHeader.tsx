@@ -6,8 +6,7 @@ import { usePathname } from "next/navigation";
 import { APPLY_PATH } from "@/lib/content";
 
 const links = [
-  { href: "/#benefits", label: "Media pass" },
-  { href: "/#credentials", label: "Accreditation" },
+  { href: "/#how-to-apply", label: "How to apply" },
   { href: "/#media-kit", label: "Media kit" },
   { href: "/#faq", label: "FAQ" },
 ];

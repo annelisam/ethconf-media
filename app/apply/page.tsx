@@ -4,7 +4,7 @@ import { EVENT_DATE } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Apply as media",
-  description: "Apply for media accreditation to cover ETHConf.",
+  description: "Apply for a media pass to cover ETHConf.",
 };
 
 export default function ApplyPage() {

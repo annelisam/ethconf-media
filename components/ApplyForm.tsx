@@ -141,15 +141,15 @@ export function ApplyForm() {
           aria-expanded={railOpen}
           onClick={() => setRailOpen((open) => !open)}
         >
-          Accreditation essentials
+          Before you apply
           <span aria-hidden="true">{railOpen ? "–" : "+"}</span>
         </button>
         <div className="rail-body">
           <h2>Before you apply</h2>
           <ul>
-            <li>Accreditation is granted to the outlet. One primary journalist or creator applies.</li>
-            <li>Have 3 to 5 recent links ready.</li>
-            <li>Review takes 2 to 4 weeks. You will hear by email.</li>
+            <li>Submit one application for your outlet or channel with links to 3–5 recent pieces.</li>
+            <li>Our team reviews applications and follows up by email (typically 2–4 weeks).</li>
+            <li>Approved media attendees receive their media pass details and next steps by email.</li>
           </ul>
           <p>
             <a href={MEDIA_KIT_URL} target="_blank" rel="noopener noreferrer">
@@ -168,8 +168,8 @@ export function ApplyForm() {
             Thanks, your application is in
           </h2>
           <p>
-            We&apos;ve received your media accreditation application for ETHConf. Review typically takes 2 to 4
-            weeks, and we&apos;ll email you with a decision.
+            We&apos;ve received your application for a media pass at ETHConf. Our team reviews applications and
+            follows up by email, typically within 2–4 weeks.
           </p>
           <p>
             Questions in the meantime? Email <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a>.
@@ -501,7 +501,7 @@ export function ApplyForm() {
                     onChange={(event) => update("coverageLinks", event.target.value)}
                   />
                   <p className="help" id="links-help">
-                    Paste 3 to 5 pieces from the last 12 months, one URL per line.
+                    Paste 3–5 pieces from the last 12 months, one URL per line.
                   </p>
                   {errors.coverageLinks ? (
                     <p className="field-error" id="links-error">

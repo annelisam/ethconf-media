@@ -86,15 +86,15 @@ export const pastSpeakers = [
 export const rules = [
   {
     title: "Active coverage.",
-    body: "Accreditation is reserved for journalists and creators actively covering the Ethereum ecosystem.",
+    body: "A media pass is for journalists, podcasters, creators, and media partners actively covering the Ethereum ecosystem.",
   },
   {
     title: "One pass per person.",
-    body: "Passes are non-transferable and tied to the applicant.",
+    body: "A media pass is tied to the applicant.",
   },
   {
     title: "Editorial coverage.",
-    body: "Accreditation is for editorial coverage, not sponsored or paid content.",
+    body: "A media pass is for editorial coverage, not sponsored or paid content.",
   },
   {
     title: "Embargoes.",
@@ -106,40 +106,17 @@ export const steps = [
   {
     number: "01",
     title: "Apply",
-    body: "Submit one application for your outlet with links to 3 to 5 recent pieces.",
+    body: "Submit one application for your outlet or channel with links to 3–5 recent pieces.",
   },
   {
     number: "02",
     title: "Review",
-    body: "Our press team reviews applications in 2 to 4 weeks.",
+    body: "Our team reviews applications and follows up by email (typically 2–4 weeks).",
   },
   {
     number: "03",
-    title: "Decision",
-    body: "You'll hear by email and receive ticket codes to share with your team.",
-  },
-] as const;
-
-export const passes = [
-  {
-    number: "01",
-    title: "Full conference access",
-    body: "Entry to every mainstage keynote, panel, and session across both days of ETHConf.",
-  },
-  {
-    number: "02",
-    title: "Dedicated media area",
-    body: "On-site space set up for filming, podcast recordings, and sit-down interviews.",
-  },
-  {
-    number: "03",
-    title: "Interview support",
-    body: "Direct coordination with our press team at media@ethglobal.com for speaker interview requests.",
-  },
-  {
-    number: "04",
-    title: "Press updates and assets",
-    body: "Early press releases, event facts, official logos, and high-resolution photography.",
+    title: "Next steps",
+    body: "Approved media attendees receive their media pass details and next steps by email.",
   },
 ] as const;
 
@@ -308,27 +285,27 @@ export const faqs: FaqItem[] = [
     answer: "June 14–15, 2027, at the Javits Center, 429 11th Avenue, New York, NY 10001.",
   },
   {
-    question: "Who can apply for media accreditation?",
+    question: "Who can apply for a media pass?",
     answer:
-      "Journalists and creators actively covering the Ethereum ecosystem, including staff and freelance reporters, editors, podcasters, newsletter writers and video hosts.",
+      "Journalists, podcasters, creators, and media partners covering the Ethereum ecosystem, including staff and freelance reporters, editors, newsletter writers, and video hosts.",
   },
   {
     question: "What should I include in my application?",
     answer:
-      "Links to 3 to 5 pieces you've published in the last 12 months, your outlet's website, your LinkedIn, and a short note on what you plan to cover.",
+      "Links to 3–5 pieces you've published in the last 12 months, your outlet or channel, your LinkedIn, and a short note on what you plan to cover.",
   },
   {
     question: "How long does review take?",
-    answer: "Review typically takes 2 to 4 weeks. You'll be notified by email with a decision.",
+    answer: "Our team reviews applications and follows up by email, typically within 2–4 weeks.",
   },
   {
-    question: "Can my colleagues cover the event too?",
+    question: "Can colleagues from my outlet apply too?",
     answer:
-      "Accreditation is granted to outlets. The primary journalist or creator applies, and once accredited can share ticket codes with colleagues covering the event.",
+      "Submit one application for your outlet or channel. If more than one person is covering, say so in the application. We'll follow up by email with next steps.",
   },
   {
-    question: "Are passes transferable?",
-    answer: "Passes are non-transferable and tied to the applicant.",
+    question: "Is a media pass transferable?",
+    answer: "A media pass is tied to the applicant.",
   },
   {
     question: "Where can I find logos, photos and the press release?",
@@ -337,7 +314,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Who do I contact with questions?",
     answer:
-      "Email media@ethglobal.com for accreditation questions, interview requests and asset requests.",
+      "Email media@ethglobal.com with questions about your application, interviews, or assets.",
   },
 ];
 

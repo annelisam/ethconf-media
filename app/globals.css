@@ -163,6 +163,10 @@ section[id] {
   color: var(--color-heading);
 }
 
+.later-heading {
+  margin-top: 3.25rem;
+}
+
 .cta-band h2 {
   color: #fff;
 }

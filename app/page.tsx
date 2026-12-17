@@ -6,7 +6,6 @@ import {
   EVENT_DATE,
   gallery,
   MEDIA_KIT_URL,
-  passes,
   PRESS_EMAIL,
   rules,
   steps,
@@ -35,7 +34,7 @@ export default function HomePage() {
             <p className="kicker">Press & media</p>
             <h1 id="hero-title">Exclusive access to the world's largest institutional Ethereum event</h1>
             <p className="hero-subhead">
-              Join the journalists, editors, podcasters, and creators covering ETHConf in New York City.
+              Join the journalists, podcasters, creators, and media partners covering ETHConf in New York City.
             </p>
           </div>
           <div className="hero-when">
@@ -54,54 +53,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-light" id="benefits">
+      <section className="section section-light" id="how-to-apply">
         <div className="container">
           <div className="section-head">
-            <p className="kicker">Media pass</p>
-            <h2>What accredited media receive</h2>
-            <p className="lede">Everything you need to report, film, and record on site at the Javits Center.</p>
-          </div>
-          <div className="pass-grid ruled">
-            {passes.map((pass) => (
-              <article key={pass.number}>
-                <span>{pass.number}</span>
-                <h3>{pass.title}</h3>
-                <p>
-                  {pass.number === "03" ? (
-                    <>
-                      Direct coordination with our press team at{" "}
-                      <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a> for speaker interview requests.
-                    </>
-                  ) : (
-                    pass.body
-                  )}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-white" id="outlets" aria-labelledby="outlets-title">
-        <div className="container">
-          <p className="kicker">Past coverage</p>
-          <h2 id="outlets-title">Outlets that covered ETHConf</h2>
-          <ul className="outlet-names ruled">
-            {outlets.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section section-light" id="credentials">
-        <div className="container">
-          <div className="section-head">
-            <p className="kicker">Media accreditation</p>
-            <h2>How accreditation works</h2>
+            <p className="kicker">Media attendees</p>
+            <h2>Who can apply</h2>
             <p className="lede">
-              Accreditation is granted to outlets. The primary journalist or creator submits one application, and
-              once approved can share ticket codes with colleagues covering the event.
+              Journalists, podcasters, creators, and media partners covering ETHConf.
             </p>
           </div>
           <div className="eligibility ruled">
@@ -119,8 +77,8 @@ export default function HomePage() {
               </p>
             </article>
           </div>
-          <h3 className="block-title">Three steps</h3>
-          <div className="step-grid">
+          <h2 className="later-heading">How it works</h2>
+          <div className="step-grid ruled">
             {steps.map((step) => (
               <article key={step.number}>
                 <span>{step.number}</span>
@@ -129,7 +87,7 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <h3 className="block-title">Accreditation guidelines</h3>
+          <h3 className="block-title">Guidelines</h3>
           <ul className="rule-list">
             {rules.map((rule) => (
               <li key={rule.title}>
@@ -147,7 +105,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-white" id="media-kit">
+      <section className="section section-white" id="outlets" aria-labelledby="outlets-title">
+        <div className="container">
+          <p className="kicker">Past coverage</p>
+          <h2 id="outlets-title">Outlets that covered ETHConf</h2>
+          <ul className="outlet-names ruled">
+            {outlets.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section-light" id="media-kit">
         <div className="container">
           <p className="kicker">Press resources</p>
           <h2>Media kit and photos</h2>
@@ -164,7 +134,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-light" id="faq">
+      <section className="section section-white" id="faq">
         <div className="container">
           <div className="section-head">
             <p className="kicker">FAQ</p>
@@ -174,11 +144,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-white" id="contact">
+      <section className="section section-light" id="contact">
         <div className="container">
           <p className="kicker">Press contact</p>
           <h2>Press contact</h2>
-          <p className="lede">Questions about accreditation, interviews, or assets go to our press team.</p>
+          <p className="lede">Questions about your application, interviews, or assets go to our press team.</p>
           <a className="contact-email" href={`mailto:${PRESS_EMAIL}`}>
             {PRESS_EMAIL}
           </a>
