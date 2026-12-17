@@ -10,15 +10,15 @@ export const EVENT_CITY = "Javits Center, New York City";
 export const TAGLINE = "World's largest institutional Ethereum event";
 
 export const outlets = [
-  "Bankless",
-  "Boys Club",
-  "Cointelegraph",
-  "Milk Road",
-  "The Block",
-  "The Defiant",
-  "WallStreetBets",
-  "Coinage",
-  "The Information",
+  { name: "The Information", logo: "the-information.png" },
+  { name: "Cointelegraph", logo: "cointelegraph.png" },
+  { name: "WallStreetBets", logo: "wallstreetbets.png" },
+  { name: "The Block", logo: "the-block.png" },
+  { name: "Bankless", logo: "bankless.png" },
+  { name: "Milk Road", logo: "milk-road.png" },
+  { name: "The Defiant", logo: "the-defiant.png" },
+  { name: "Boys Club", logo: "boys-club.png" },
+  { name: "Coinage", logo: "coinage.svg" },
 ] as const;
 
 export const stats = [
@@ -285,18 +285,16 @@ export const faqs: FaqItem[] = [
     answer: "June 14–15, 2027, at the Javits Center, 429 11th Avenue, New York, NY 10001.",
   },
   {
-    question: "Who can apply for a media pass?",
-    answer:
-      "Journalists, podcasters, creators, and media partners covering the Ethereum ecosystem, including staff and freelance reporters, editors, newsletter writers, and video hosts.",
+    question: "Can I request an interview?",
+    answer: "Email media@ethglobal.com with the name of the person you’d like to interview, your outlet, the topic and your deadline.",
   },
   {
-    question: "What should I include in my application?",
-    answer:
-      "Links to 3–5 pieces you've published in the last 12 months, your outlet or channel, your LinkedIn, and a short note on what you plan to cover.",
+    question: "Can I use a media pass for sponsored content?",
+    answer: "Media passes are for independent editorial coverage only. Paid promotions and sponsored content do not qualify.",
   },
   {
-    question: "How long does review take?",
-    answer: "Our team reviews applications and follows up by email, typically within 2–4 weeks.",
+    question: "How do embargoes work?",
+    answer: "If an announcement is shared under embargo, wait until the stated release time before publishing it.",
   },
   {
     question: "Can colleagues from my outlet apply too?",
@@ -310,11 +308,6 @@ export const faqs: FaqItem[] = [
   {
     question: "Where can I find logos, photos and the press release?",
     answer: "In the ETHConf Media Kit.",
-  },
-  {
-    question: "Who do I contact with questions?",
-    answer:
-      "Email media@ethglobal.com with questions about your application, interviews, or assets.",
   },
 ];
 
