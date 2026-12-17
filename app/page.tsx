@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { FaqList } from "@/components/FaqList";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import {
@@ -7,16 +6,10 @@ import {
   EVENT_DATE,
   gallery,
   MEDIA_KIT_URL,
-  pastSpeakers,
+  passes,
   PRESS_EMAIL,
-  reasons,
-  receives,
   rules,
-  stats,
   steps,
-  TAGLINE,
-  themeGroups,
-  whyPhoto,
   outlets,
 } from "@/lib/content";
 
@@ -27,12 +20,10 @@ export default function HomePage() {
         <div className="hero-bg" />
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="kicker">Media accreditation</p>
-            <h1 id="hero-title">Cover ETHConf</h1>
-            <p className="hero-tagline">{TAGLINE}</p>
-            <p className="lede">
-              Media accreditation for journalists, editors, podcasters, newsletter writers and creators covering
-              ETHConf, {EVENT_DATE} at the Javits Center in New York City.
+            <p className="kicker">Press & media</p>
+            <h1 id="hero-title">Exclusive access to the world's largest institutional Ethereum event</h1>
+            <p className="hero-subhead">
+              Join the journalists, editors, podcasters, and creators covering ETHConf in New York City.
             </p>
           </div>
           <div className="hero-when">
@@ -42,7 +33,7 @@ export default function HomePage() {
           <div className="hero-cta">
             {/* Mockup links to /apply. Production links to https://ethconf.com/apply/media. */}
             <a className="btn btn-primary" href={APPLY_PATH}>
-              Apply for media accreditation
+              Apply as media
             </a>
             <p className="hero-contact">
               Questions? Email <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a>
@@ -51,76 +42,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-light" id="why">
+      <section className="section section-light" id="benefits">
         <div className="container">
           <div className="section-head">
-            <p className="kicker">Why cover</p>
-            <h2>Why cover ETHConf</h2>
-            <p className="lede">
-              ETHConf brings together the institutions, investors, policymakers and builders shaping onchain
-              finance for two days at the Javits Center.
-            </p>
+            <p className="kicker">Media pass</p>
+            <h2>What accredited media receive</h2>
+            <p className="lede">Everything you need to report, film, and record on site at the Javits Center.</p>
           </div>
-          <div className="stat-grid">
-            {stats.map((stat) => (
-              <article key={stat.label}>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
+          <div className="pass-grid">
+            {passes.map((pass) => (
+              <article key={pass.number}>
+                <span>{pass.number}</span>
+                <h3>{pass.title}</h3>
+                <p>
+                  {pass.number === "03" ? (
+                    <>
+                      Direct coordination with our press team at{" "}
+                      <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a> for speaker interview requests.
+                    </>
+                  ) : (
+                    pass.body
+                  )}
+                </p>
               </article>
             ))}
-          </div>
-          <div className="reason-grid">
-            {reasons.map((reason) => (
-              <article key={reason.number}>
-                <span>{reason.number}</span>
-                <h3>{reason.title}</h3>
-                <p>{reason.body}</p>
-              </article>
-            ))}
-          </div>
-          <div className="split">
-            <div>
-              <p className="kicker">Themes</p>
-              <h2>What the program covers</h2>
-              <p className="lede">The 2027 speaker lineup and schedule will be announced.</p>
-            </div>
-            <figure className="frame">
-              <Image
-                src={whyPhoto.src}
-                alt={whyPhoto.alt}
-                width={whyPhoto.width}
-                height={whyPhoto.height}
-                sizes="(max-width: 960px) 100vw, 40vw"
-              />
-              <figcaption>{whyPhoto.caption}</figcaption>
-            </figure>
-          </div>
-          <div className="theme-grid">
-            {themeGroups.map((group) => (
-              <article key={group.title}>
-                <h3>{group.title}</h3>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-          <div className="split">
-            <div>
-              <p className="kicker">Past speakers</p>
-              <h2>Past speakers on the ETHConf stage</h2>
-              <p className="lede">The 2027 speaker lineup is to be announced.</p>
-            </div>
-            <div className="speaker-list">
-              {pastSpeakers.map((speaker) => (
-                <div key={speaker.name}>
-                  <strong>{speaker.name}</strong>
-                  <span>{speaker.role}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -141,11 +86,10 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <p className="kicker">Media accreditation</p>
-            <h2>Who can apply</h2>
+            <h2>How accreditation works</h2>
             <p className="lede">
-              Media accreditation is open to journalists, editors, podcasters, newsletter writers and creators
-              who cover Ethereum, onchain finance, fintech and policy. Accreditation is granted to outlets, so
-              the primary journalist or creator from the outlet submits the application.
+              Accreditation is granted to outlets. The primary journalist or creator submits one application, and
+              once approved can share ticket codes with colleagues covering the event.
             </p>
           </div>
           <div className="eligibility">
@@ -163,26 +107,7 @@ export default function HomePage() {
               </p>
             </article>
           </div>
-          <h3 className="block-title">What accredited media receive</h3>
-          <ul className="benefit-list">
-            {receives.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-            <li>
-              Interview requests handled by our press team at{" "}
-              <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a>
-            </li>
-          </ul>
-          <h3 className="block-title">Accreditation guidelines</h3>
-          <ul className="rule-list">
-            {rules.map((rule) => (
-              <li key={rule.title}>
-                <strong>{rule.title}</strong>
-                <p>{rule.body}</p>
-              </li>
-            ))}
-          </ul>
-          <h3 className="block-title">How to apply</h3>
+          <h3 className="block-title">Three steps</h3>
           <div className="step-grid">
             {steps.map((step) => (
               <article key={step.number}>
@@ -192,10 +117,19 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+          <h3 className="block-title">Accreditation guidelines</h3>
+          <ul className="rule-list">
+            {rules.map((rule) => (
+              <li key={rule.title}>
+                <strong>{rule.title}</strong>
+                <p>{rule.body}</p>
+              </li>
+            ))}
+          </ul>
           <div className="section-actions">
             {/* Mockup links to /apply. Production links to https://ethconf.com/apply/media. */}
             <a className="btn btn-primary" href={APPLY_PATH}>
-              Apply for media accreditation
+              Apply as media
             </a>
           </div>
         </div>
@@ -203,24 +137,18 @@ export default function HomePage() {
 
       <section className="section section-light" id="media-kit">
         <div className="container">
-          <p className="kicker">Media kit</p>
+          <p className="kicker">Press resources</p>
           <h2>Media kit and photos</h2>
           <div className="kit-card">
-            <p>Event facts, the press release, ready-to-use copy, logos and photos for covering ETHConf.</p>
+            <p>Event facts, the press release, official logos, and ready-to-use copy for covering ETHConf.</p>
             <a className="btn btn-outline" href={MEDIA_KIT_URL} target="_blank" rel="noopener noreferrer">
               View media kit
             </a>
           </div>
-        </div>
-      </section>
-
-      <section className="section section-light" id="gallery">
-        <div className="container">
-          <div className="section-head">
-            <p className="kicker">Photos</p>
+          <div className="gallery-block">
             <h2>Inside ETHConf</h2>
+            <PhotoGallery photos={gallery} />
           </div>
-          <PhotoGallery photos={gallery} />
         </div>
       </section>
 
@@ -238,7 +166,7 @@ export default function HomePage() {
         <div className="container">
           <p className="kicker">Press contact</p>
           <h2>Press contact</h2>
-          <p className="lede">Questions about media accreditation, interviews or assets go to our press team.</p>
+          <p className="lede">Questions about accreditation, interviews, or assets go to our press team.</p>
           <a className="contact-email" href={`mailto:${PRESS_EMAIL}`}>
             {PRESS_EMAIL}
           </a>
@@ -247,11 +175,13 @@ export default function HomePage() {
 
       <section className="cta-band" aria-labelledby="apply-cta">
         <div className="container">
-          <h2 id="apply-cta">Apply for media accreditation</h2>
-          <p className="lede">Cover ETHConf on {EVENT_DATE} at the Javits Center in New York City.</p>
+          <h2 id="apply-cta">Ready to cover ETHConf?</h2>
+          <p className="lede">
+            {EVENT_DATE} at the Javits Center in New York City.
+          </p>
           {/* Mockup links to /apply. Production links to https://ethconf.com/apply/media. */}
           <a className="btn btn-primary" href={APPLY_PATH}>
-            Apply for media accreditation
+            Apply as media
           </a>
         </div>
       </section>

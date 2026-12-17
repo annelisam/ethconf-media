@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { APPLY_PATH } from "@/lib/content";
 
 const links = [
-  { href: "/#why", label: "Why cover" },
+  { href: "/#benefits", label: "Media pass" },
   { href: "/#credentials", label: "Accreditation" },
   { href: "/#media-kit", label: "Media kit" },
   { href: "/#faq", label: "FAQ" },
@@ -64,7 +64,8 @@ export function SiteHeader() {
           className="btn btn-primary btn-nav header-cta"
           aria-current={pathname === "/apply" ? "page" : undefined}
         >
-          Apply
+          <span className="nav-cta-full">Apply as media</span>
+          <span className="nav-cta-short">Apply</span>
         </Link>
         <button
           type="button"

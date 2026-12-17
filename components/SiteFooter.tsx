@@ -10,7 +10,7 @@ export function SiteFooter() {
             <h2>Press</h2>
             <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a>
             {/* Mockup links to /apply. Production links to https://ethconf.com/apply/media. */}
-            <a href={APPLY_PATH}>Apply for media accreditation</a>
+            <a href={APPLY_PATH}>Apply as media</a>
             <a href={MEDIA_KIT_URL} target="_blank" rel="noopener noreferrer">
               Media kit
             </a>

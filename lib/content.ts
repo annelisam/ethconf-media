@@ -106,17 +106,40 @@ export const steps = [
   {
     number: "01",
     title: "Apply",
-    body: "The primary journalist or creator submits one application for the outlet, with links to recent coverage.",
+    body: "Submit one application for your outlet with links to 3 to 5 recent pieces.",
   },
   {
     number: "02",
     title: "Review",
-    body: "Review typically takes 2 to 4 weeks.",
+    body: "Our press team reviews applications in 2 to 4 weeks.",
   },
   {
     number: "03",
     title: "Decision",
-    body: "You'll hear from us by email. Once accredited, you can share ticket codes with colleagues covering the event.",
+    body: "You'll hear by email and receive ticket codes to share with your team.",
+  },
+] as const;
+
+export const passes = [
+  {
+    number: "01",
+    title: "Full conference access",
+    body: "Entry to every mainstage keynote, panel, and session across both days of ETHConf.",
+  },
+  {
+    number: "02",
+    title: "Dedicated media area",
+    body: "On-site space set up for filming, podcast recordings, and sit-down interviews.",
+  },
+  {
+    number: "03",
+    title: "Interview support",
+    body: "Direct coordination with our press team at media@ethglobal.com for speaker interview requests.",
+  },
+  {
+    number: "04",
+    title: "Press updates and assets",
+    body: "Early press releases, event facts, official logos, and high-resolution photography.",
   },
 ] as const;
 

@@ -394,11 +394,26 @@ section[id] {
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.6rem, 6vw, 3.7rem);
-  line-height: 1;
+  font-size: clamp(1.85rem, 4.4vw, 3.05rem);
+  line-height: 0.96;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   margin: 0.75rem 0 1rem;
+  max-width: 11.6em;
+  text-wrap: balance;
+}
+
+.hero-subhead {
+  max-width: 34rem;
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: pretty;
+}
+
+.nav-cta-short {
+  display: none;
 }
 
 .hero-when {
@@ -512,6 +527,7 @@ section[id] {
 
 .stat-grid,
 .reason-grid,
+.pass-grid,
 .theme-grid,
 .step-grid,
 .eligibility,
@@ -549,11 +565,13 @@ section[id] {
   color: var(--color-muted);
 }
 
-.reason-grid {
+.reason-grid,
+.pass-grid {
   margin-top: 2rem;
 }
 
 .reason-grid article,
+.pass-grid article,
 .theme-grid article,
 .eligibility article,
 .step-grid article,
@@ -567,6 +585,7 @@ section[id] {
 }
 
 .reason-grid span,
+.pass-grid span,
 .step-grid span {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -576,6 +595,7 @@ section[id] {
 }
 
 .reason-grid h3,
+.pass-grid h3,
 .theme-grid h3,
 .eligibility h3,
 .step-grid h3,
@@ -588,6 +608,7 @@ section[id] {
 }
 
 .reason-grid p,
+.pass-grid p,
 .eligibility p,
 .step-grid p,
 .theme-grid li,
@@ -846,9 +867,21 @@ section[id] {
   color: var(--color-muted);
 }
 
-#gallery {
-  background: #fff;
-  border-top: 1px solid var(--color-line);
+.gallery-block {
+  margin-top: 3.25rem;
+}
+
+.gallery-block h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.gallery-block .gallery-grid {
+  margin-top: 1.15rem;
+}
+
+.pass-grid a {
+  color: inherit;
+  text-underline-offset: 0.15em;
 }
 
 #faq,
@@ -1401,6 +1434,7 @@ section[id] {
   }
 
   .reason-grid,
+  .pass-grid,
   .coverage-grid,
   .eligibility {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1479,6 +1513,10 @@ section[id] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .pass-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .step-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1532,6 +1570,14 @@ section[id] {
 
   .nav-toggle {
     display: inline-flex;
+  }
+
+  .nav-cta-full {
+    display: none;
+  }
+
+  .nav-cta-short {
+    display: inline;
   }
 
   .header-cta {
