@@ -1,8 +1,8 @@
+import Image from "next/image";
 import { FaqList } from "@/components/FaqList";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import {
   APPLY_PATH,
-  EVENT_CITY,
   EVENT_DATE,
   gallery,
   MEDIA_KIT_URL,
@@ -17,7 +17,19 @@ export default function HomePage() {
   return (
     <main id="content">
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-bg" />
+        <div className="hero-bg" aria-hidden="true">
+          <Image
+            src="/photos/main-hall.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="hero-bleed"
+          />
+          <div className="hero-scrim hero-scrim-top" />
+          <div className="hero-scrim hero-scrim-rise" />
+          <div className="hero-scrim hero-scrim-side" />
+        </div>
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="kicker">Press & media</p>
@@ -28,7 +40,7 @@ export default function HomePage() {
           </div>
           <div className="hero-when">
             <p className="hero-date">{EVENT_DATE}</p>
-            <p className="hero-place">{EVENT_CITY}</p>
+            <p className="hero-place">Javits Center, New York</p>
           </div>
           <div className="hero-cta">
             {/* Mockup links to /apply. Production links to https://ethconf.com/apply/media. */}
