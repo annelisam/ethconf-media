@@ -165,11 +165,10 @@ export function ApplyForm() {
       {submitted ? (
         <div className="form-card wizard success" role="status">
           <h2 ref={successRef} tabIndex={-1}>
-            Thanks, your application is in
+            Preview complete
           </h2>
           <p>
-            We&apos;ve received your application for a media pass at ETHConf. Our team reviews applications and
-            follows up by email, typically within 2–4 weeks.
+            This preview did not send an application.
           </p>
           <p>
             Questions in the meantime? Email <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a>.
@@ -179,10 +178,10 @@ export function ApplyForm() {
               ETHConf Media Kit
             </a>
           </p>
-          <p className="preview-note">Preview build: nothing was submitted.</p>
         </div>
       ) : (
         <div className="form-card wizard">
+          <p className="preview-note">Form preview only. Use sample details. Nothing will be submitted.</p>
           <ol className="wizard-steps">
             {STEPS.map((item, index) => {
               const current = index === step;
@@ -687,7 +686,7 @@ export function ApplyForm() {
                 className="btn btn-primary"
                 onClick={step < STEPS.length - 1 ? continueStep : finish}
               >
-                {step < STEPS.length - 1 ? "Continue" : "Submit application"}
+                {step < STEPS.length - 1 ? "Continue" : "Finish preview"}
               </button>
             </div>
           </form>
